@@ -4,9 +4,9 @@ import io
 import zipfile
 from openpyxl import load_workbook
 
-st.set_page_config(page_title="Generator Template SPD", page_icon="📄")
+st.set_page_config(page_title="Generator Template SPD 2", page_icon="📄")
 
-st.title("📄 Generator Template SPD")
+st.title("📄 Generator Template SPD 2")
 
 # Upload database dan template
 db_file = st.file_uploader("Upload Database (Excel/CSV)", type=["xlsx", "csv"])
@@ -22,10 +22,10 @@ if db_file and template_file:
     # Pastikan kolom yang dibutuhkan ada
     required_cols = [
         "Nama",
-        "Transport Pesawat",
-        "Transport Kereta",
-        "Transport Bandara/Stasiun Asal",
-        "Transport Bandara/Stasiun Hotel",
+        "Transport tiket berangkat",
+        "Taksi berangkat/kereta bandara",
+        "Transport tiket pulang",
+        "Taksi pulang kereta bandara",
         "Transport Lokal"
     ]
 
@@ -47,16 +47,16 @@ if db_file and template_file:
 
             # Isi data
             ws["D26"] = data_row["Nama"]
-            ws["C11"] = data_row["Transport Pesawat"]
-            ws["C12"] = data_row["Transport Kereta"]
-            ws["C13"] = data_row["Transport Bandara/Stasiun Asal"]
-            ws["C14"] = data_row["Transport Bandara/Stasiun Hotel"]
+            ws["C11"] = data_row["Transport tiket berangkat"]
+            ws["C12"] = data_row["Taksi berangkat/kereta bandara"]
+            ws["C13"] = data_row["Transport tiket pulang"]
+            ws["C14"] = data_row["Taksi pulang kereta bandara"]
             ws["C15"] = data_row["Transport Lokal"]
             ws["C17"] = sum([
-                data_row["Transport Pesawat"],
-                data_row["Transport Kereta"],
-                data_row["Transport Bandara/Stasiun Asal"],
-                data_row["Transport Bandara/Stasiun Hotel"],
+                data_row["Transport tiket berangkat"],
+                data_row["Taksi berangkat/kereta bandara"],
+                data_row["Transport tiket pulang"],
+                data_row["Taksi pulang kereta bandara"],
                 data_row["Transport Lokal"]
             ])
 
@@ -84,16 +84,16 @@ if db_file and template_file:
                     ws = wb.active
 
                     ws["D26"] = row["Nama"]
-                    ws["C11"] = row["Transport Pesawat"]
-                    ws["C12"] = row["Transport Kereta"]
-                    ws["C13"] = row["Transport Bandara/Stasiun Asal"]
-                    ws["C14"] = row["Transport Bandara/Stasiun Hotel"]
+                    ws["C11"] = row["Transport tiket berangkat"]
+                    ws["C12"] = row["Taksi berangkat/kereta bandara"]
+                    ws["C13"] = row["Transport tiket pulang"]
+                    ws["C14"] = row["Taksi pulang kereta bandara"]
                     ws["C15"] = row["Transport Lokal"]
                     ws["C17"] = sum([
-                        row["Transport Pesawat"],
-                        row["Transport Kereta"],
-                        row["Transport Bandara/Stasiun Asal"],
-                        row["Transport Bandara/Stasiun Hotel"],
+                        row["Transport tiket berangkat"],
+                        row["Taksi berangkat/kereta bandara"],
+                        row["Transport tiket pulang"],
+                        row["Taksi pulang kereta bandara"],
                         row["Transport Lokal"]
                     ])
 
